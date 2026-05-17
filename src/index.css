@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn/ui tokens — kept in HSL, mapped to neutral palette */
+    --background: 220 20% 97%;
+    --foreground: 220 20% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    --primary: 207 100% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 20% 10%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 207 100% 95%;
+    --accent-foreground: 207 100% 31%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 145 63% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 207 100% 31%;
+    --radius: 0.5rem;
+
+    /* Backwards-compatible GE aliases — point straight at MD3 system tokens */
+    --ge-primary: var(--md-sys-color-primary);
+    --ge-on-primary: var(--md-sys-color-on-primary);
+    --ge-primary-light: var(--md-sys-color-primary-container);
+    --ge-primary-lighter: var(--md-sys-color-primary-container);
+    --ge-surface: var(--md-sys-color-surface);
+    --ge-surface-container: var(--md-sys-color-surface-container);
+    --ge-on-surface: var(--md-sys-color-on-surface);
+    --ge-on-surface-variant: var(--md-sys-color-on-surface-variant);
+    --ge-outline: var(--md-sys-color-outline);
+    --ge-outline-variant: var(--md-sys-color-outline-variant);
+    --ge-warning: var(--md-sys-color-warning);
+    --ge-warning-container: var(--md-sys-color-warning-container);
+    --ge-on-warning-container: var(--md-sys-color-on-warning-container);
+    --ge-success: var(--md-sys-color-success);
+    --ge-success-container: var(--md-sys-color-success-container);
+    --ge-info-container: var(--md-sys-color-secondary-container);
+  }
+
+  /* Force light theme via data attribute — overrides @media (prefers-color-scheme) */
+  :root[data-theme='light'] {
+    --md-sys-color-secondary-container: var(--md-ref-palette-secondary-90);
+    --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary-90);
+    --md-sys-color-error-container: var(--md-ref-palette-error-90);
+    --md-sys-color-warning-container: var(--md-ref-palette-warning-90);
+    --md-sys-color-success-container: var(--md-ref-palette-success-90);
+    --md-sys-color-primary-container: var(--md-ref-palette-primary-90);
+    --md-sys-color-surface: var(--md-ref-palette-neutral-100);
+    --md-sys-color-surface-container-lowest: var(--md-ref-palette-neutral-98);
+    --md-sys-color-surface-dim: var(--md-ref-palette-neutral-80);
+    --md-sys-color-surface-container-low: var(--md-ref-palette-neutral-95);
+    --md-sys-color-surface-bright: var(--md-ref-palette-neutral-98);
+    --md-sys-color-surface-container: var(--md-ref-palette-neutral-98);
+    --md-sys-color-surface-container-high: var(--md-ref-palette-neutral-90);
+    --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral-80);
+    --md-sys-color-surface-variant: var(--md-ref-palette-neutral-90);
+    --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-95);
+    --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-20);
+    --md-sys-color-inverse-primary: var(--md-ref-palette-primary-80);
+    --md-sys-color-on-primary: var(--md-ref-palette-primary-100);
+    --md-sys-color-on-secondary: var(--md-ref-palette-secondary-100);
+    --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary-100);
+    --md-sys-color-on-error: var(--md-ref-palette-error-100);
+    --md-sys-color-on-warning: var(--md-ref-palette-warning-100);
+    --md-sys-color-on-success: var(--md-ref-palette-success-100);
+    --md-sys-color-on-primary-container: var(--md-ref-palette-primary-10);
+    --md-sys-color-on-secondary-container: var(--md-ref-palette-secondary-10);
+    --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary-10);
+    --md-sys-color-on-error-container: var(--md-ref-palette-error-10);
+    --md-sys-color-on-warning-container: var(--md-ref-palette-warning-10);
+    --md-sys-color-on-success-container: var(--md-ref-palette-success-10);
+    --md-sys-color-on-surface: var(--md-ref-palette-neutral-10);
+    --md-sys-color-on-surface-variant: var(--md-ref-palette-neutral-variant-30);
+    --md-sys-color-on-background: var(--md-ref-palette-neutral-10);
+    --md-sys-color-outline: var(--md-ref-palette-neutral-variant-70);
+    --md-sys-color-outline-variant: var(--md-ref-palette-neutral-variant-80);
+    --md-sys-color-primary: var(--md-ref-palette-primary-40);
+    --md-sys-color-secondary: var(--md-ref-palette-secondary-40);
+    --md-sys-color-tertiary: var(--md-ref-palette-tertiary-40);
+    --md-sys-color-error: var(--md-ref-palette-error-40);
+    --md-sys-color-warning: var(--md-ref-palette-warning-40);
+    --md-sys-color-success: var(--md-ref-palette-success-40);
+    --md-sys-color-background: var(--md-ref-palette-secondary-98);
+  }
+
+  /* Force dark theme via data attribute */
+  :root[data-theme='dark'] {
+    --md-sys-color-secondary-container: var(--md-ref-palette-secondary-30);
+    --md-sys-color-tertiary-container: var(--md-ref-palette-tertiary-30);
+    --md-sys-color-error-container: var(--md-ref-palette-error-30);
+    --md-sys-color-warning-container: var(--md-ref-palette-warning-20);
+    --md-sys-color-success-container: var(--md-ref-palette-success-20);
+    --md-sys-color-primary-container: var(--md-ref-palette-primary-30);
+    --md-sys-color-surface: var(--md-ref-palette-neutral-0);
+    --md-sys-color-surface-container-lowest: var(--md-ref-palette-neutral-20);
+    --md-sys-color-surface-dim: var(--md-ref-palette-neutral-30);
+    --md-sys-color-surface-container-low: var(--md-ref-palette-neutral-30);
+    --md-sys-color-surface-bright: var(--md-ref-palette-neutral-20);
+    --md-sys-color-surface-container: var(--md-ref-palette-neutral-20);
+    --md-sys-color-surface-container-high: var(--md-ref-palette-neutral-40);
+    --md-sys-color-surface-container-highest: var(--md-ref-palette-neutral-50);
+    --md-sys-color-surface-variant: var(--md-ref-palette-neutral-20);
+    --md-sys-color-inverse-on-surface: var(--md-ref-palette-neutral-20);
+    --md-sys-color-inverse-surface: var(--md-ref-palette-neutral-70);
+    --md-sys-color-inverse-primary: var(--md-ref-palette-primary-40);
+    --md-sys-color-on-primary: var(--md-ref-palette-primary-20);
+    --md-sys-color-on-secondary: var(--md-ref-palette-secondary-20);
+    --md-sys-color-on-tertiary: var(--md-ref-palette-tertiary-20);
+    --md-sys-color-on-error: var(--md-ref-palette-error-20);
+    --md-sys-color-on-warning: var(--md-ref-palette-warning-20);
+    --md-sys-color-on-success: var(--md-ref-palette-success-20);
+    --md-sys-color-on-primary-container: var(--md-ref-palette-primary-90);
+    --md-sys-color-on-secondary-container: var(--md-ref-palette-secondary-90);
+    --md-sys-color-on-tertiary-container: var(--md-ref-palette-tertiary-90);
+    --md-sys-color-on-error-container: var(--md-ref-palette-error-90);
+    --md-sys-color-on-warning-container: var(--md-ref-palette-warning-90);
+    --md-sys-color-on-success-container: var(--md-ref-palette-success-90);
+    --md-sys-color-on-surface: var(--md-ref-palette-neutral-90);
+    --md-sys-color-on-surface-variant: var(--md-ref-palette-neutral-variant-80);
+    --md-sys-color-on-background: var(--md-ref-palette-neutral-90);
+    --md-sys-color-outline: var(--md-ref-palette-neutral-variant-60);
+    --md-sys-color-outline-variant: var(--md-ref-palette-neutral-variant-30);
+    --md-sys-color-primary: var(--md-ref-palette-primary-80);
+    --md-sys-color-secondary: var(--md-ref-palette-secondary-80);
+    --md-sys-color-tertiary: var(--md-ref-palette-tertiary-80);
+    --md-sys-color-error: var(--md-ref-palette-error-80);
+    --md-sys-color-warning: var(--md-ref-palette-warning-80);
+    --md-sys-color-success: var(--md-ref-palette-success-80);
+    --md-sys-color-background: var(--md-ref-palette-neutral-10);
+
+    img {
+      mix-blend-mode: screen;
+      filter: contrast(0.5);
+    }
+
+    option {
+      background-color: var(--md-sys-color-surface);
+      color: var(--md-sys-color-on-surface);
+    }
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-ge-surface-container text-ge-on-surface;
+    margin: 0;
+  }
+}
+
+.header-border {
+  position: relative;
+}
+
+.header-border::after {
+  content: "";
+  height: 1px;
+  width: 100%;
+  background-color: var(--md-sys-color-outline-variant, #d4d2cf);
+  left: 0;
+  bottom: 0;
+  position: absolute;
+  display: block;
+}
+
+.footer-border {
+  position: relative;
+}
+
+.footer-border::after {
+  content: "";
+  height: 1px;
+  width: 100%;
+  background-color: var(--md-sys-color-outline-variant, #d4d2cf);
+  left: 0;
+  top: 0;
+  position: absolute;
+  display: block;
+}
+
+/* Loading spinner */
+.ge-spinner {
+  @apply rounded-full border-[3px] border-ge-outline-variant;
+  width: 40px;
+  height: 40px;
+  border-top-color: var(--md-sys-color-primary);
+  animation: ge-spin 0.8s linear infinite;
+}
+@keyframes ge-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* GE component utility classes — built with @apply on Tailwind GE tokens */
+.ge-card {
+  @apply bg-ge-surface border border-ge-outline-variant rounded-xl p-6;
+}
+
+.ge-info-banner {
+  @apply bg-ge-secondary-container text-ge-on-secondary-container rounded-lg px-5 py-4;
+}
+
+.ge-warning-banner {
+  @apply bg-ge-warning-container text-ge-on-warning-container rounded-lg px-5 py-4;
+}
+
+.ge-btn-primary {
+  @apply inline-flex items-center gap-2 bg-ge-primary text-ge-on-primary rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer transition-colors hover:opacity-90;
+  border: none;
+}
+
+.ge-btn-outline {
+  @apply inline-flex items-center gap-2 bg-transparent text-ge-primary border border-ge-primary rounded-full px-6 py-2.5 text-sm font-medium cursor-pointer transition-colors hover:bg-ge-primary-container;
+}
+
+.ge-input {
+  @apply w-full border border-ge-outline rounded text-sm outline-none transition-colors bg-ge-surface text-ge-on-surface;
+  padding: 17px 16px;
+  max-width: 620px;
+
+  select, input {
+    padding: 17px 16px;
+  }
+}
+.ge-input:focus {
+  border-color: var(--md-sys-color-primary);
+  box-shadow: 0 0 0 1px var(--md-sys-color-primary);
+}
+.ge-input:disabled,
+.ge-input[disabled] {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 0;
+  color: #afaeae;
+  cursor: not-allowed;
+}
+
+/* Disabled text color for custom inputs (e.g. ChfInput wrapper) */
+.ge-disabled-text {
+  color: #afaeae !important;
+}
+
+.ge-badge-success {
+  @apply inline-flex items-center gap-1 bg-ge-success-container text-ge-on-success-container rounded-full px-3 py-1 text-[13px] font-medium;
+}
+
+.ge-badge-warning {
+  @apply inline-flex items-center gap-1 bg-ge-warning-container text-ge-on-warning-container rounded-full px-3 py-1 text-[13px] font-medium;
+}
+
+.ge-badge-deadline {
+  @apply inline-flex items-center gap-1 bg-ge-secondary-container text-ge-on-secondary-container rounded-full px-3 py-1 text-[13px] font-medium;
+}
+
+.ge-badge-deadline {
+  border-radius: 0.5rem;
+  padding: 6px 0.5rem;
+}
+
+/* Stepper */
+.ge-stepper-item {
+  @apply flex items-center gap-3 px-4 py-2 rounded-lg cursor-pointer text-sm text-ge-on-surface-variant transition-colors;
+}
+.ge-stepper-item.active {
+  @apply bg-ge-secondary-container text-ge-on-secondary-container font-semibold;
+}
+.ge-stepper-item.completed {
+  @apply text-ge-on-surface;
+}
+.ge-stepper-item.disabled {
+  @apply text-ge-outline cursor-not-allowed;
+}
+
+.ge-stepper-icon {
+  @apply w-7 h-7 rounded-full flex items-center justify-center text-xs flex-shrink-0;
+}
+.ge-stepper-icon.warning {
+  @apply bg-ge-warning-container text-ge-warning;
+}
+.ge-stepper-icon.success {
+  @apply bg-ge-primary text-ge-on-primary;
+}
+.ge-stepper-icon.disabled {
+  @apply bg-ge-outline-variant text-ge-outline;
+}
+.ge-stepper-icon.error {
+  @apply bg-destructive/10 text-destructive;
+}
+
+.ge-stepper-line {
+  @apply bg-ge-outline-variant;
+  width: 2px;
+  height: 20px;
+  margin-left: 30px;
+}
+
+/* Selection cards */
+.ge-selection-card {
+  @apply border-2 border-ge-outline-variant rounded-xl p-6 cursor-pointer transition-colors flex flex-col items-center text-center gap-3 relative justify-center;
+  min-height: 140px;
+}
+.ge-selection-card:hover,
+.ge-selection-card.selected {
+  @apply border-ge-primary bg-ge-primary-container;
+}
+
+/* Help panel */
+.ge-help-panel {
+  @apply bg-ge-surface-container-high text-ge-on-surface rounded-xl p-5 text-sm leading-relaxed;
+}
+.ge-help-panel h4 {
+  @apply flex items-center gap-2 font-semibold mb-3 text-[15px];
+}
+
+/* Sidebar */
+.ge-sidebar {
+  @apply bg-ge-surface-variant border-r border-ge-outline-variant py-6;
+  width: 240px;
+  min-height: calc(100vh - 64px);
+}
+.ge-sidebar-item {
+  @apply flex items-center gap-3 mx-3 px-4 py-3 rounded-full text-ge-on-surface-variant text-sm cursor-pointer transition-colors no-underline;
+}
+.ge-sidebar-item:hover {
+  @apply bg-ge-secondary-container;
+}
+.ge-sidebar-item.active {
+  @apply bg-ge-secondary-container text-ge-on-secondary-container font-medium;
+}
+
+/* Checkbox custom */
+.ge-checkbox {
+  @apply w-5 h-5 border-2 border-ge-outline rounded cursor-pointer flex items-center justify-center transition-colors flex-shrink-0;
+}
+.ge-checkbox.checked {
+  @apply bg-ge-primary border-ge-primary text-ge-on-primary;
+}
+
+/* Radio custom */
+.ge-radio {
+  @apply w-5 h-5 border-2 border-ge-outline rounded-full cursor-pointer flex items-center justify-center transition-colors flex-shrink-0;
+}
+.ge-radio.selected {
+  @apply border-ge-primary;
+  border-width: 6px;
+}
+
+/* Generic data table styling — reusable across the app */
+.ge-table {
+  @apply w-full text-sm border-collapse;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.ge-table thead th {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  @apply text-left font-medium py-3 px-3;
+}
+.ge-table tbody tr:nth-child(odd) {
+  background-color: var(--md-sys-color-surface);
+}
+.ge-table tbody tr:nth-child(even) {
+  background-color: var(--md-sys-color-surface-container-lowest);
+}
+.ge-table tbody td {
+  color: var(--md-sys-color-on-surface);
+  @apply py-4 px-3 align-top;
+}
+
+/* Hide notification badge inside the GE header account item */
+ge-header account-item .badge,
+account-item .badge {
+  display: none !important;
+}
